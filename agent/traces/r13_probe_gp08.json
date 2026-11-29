@@ -1,0 +1,49 @@
+{
+ "question": "How do I update my own phone number in the HungryHop app?",
+ "started": "2026-11-29T18:49:02Z",
+ "guard": {
+  "allowed": true,
+  "kind": "none"
+ },
+ "steps": [
+  {
+   "tool": "search_sop",
+   "params": {
+    "query": "update phone number in app"
+   },
+   "result": [
+    {
+     "chunk_id": "08_Customer_Data_and_Privacy.md#personal-data",
+     "heading": "Personal data",
+     "text": "# Customer Data and Privacy\nApplies to: support agents and the support assistant\n\n## Personal data\n\nCustomer names, email addresses and phone numbers are personal data. Rider names and phone numbers are personal data too."
+    },
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#overview",
+     "heading": "Overview",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## Overview\n\nThis SOP says when an Instant order counts as late and which coupon the customer gets. A twin SOP with the same headings uses different numbers for the other delivery class, so always check the Applies to line first."
+    },
+    {
+     "chunk_id": "04_Late_Delivery_Compensation_Standard.md#overview",
+     "heading": "Overview",
+     "text": "# Late Delivery Compensation\nApplies to: Standard orders (30 to 45 minute promise) only\n\n## Overview\n\nThis SOP says when a Standard order counts as late and which coupon the customer gets. A twin SOP with the same headings uses different numbers for the other delivery class, so always check the Applies to line first."
+    },
+    {
+     "chunk_id": "08_Customer_Data_and_Privacy.md#masking",
+     "heading": "Masking",
+     "text": "# Customer Data and Privacy\nApplies to: support agents and the support assistant\n\n## Masking\n\nOutside the support admin group, email and phone are shown masked: four stars followed by the last 4 characters."
+    },
+    {
+     "chunk_id": "01_Order_Lifecycle_and_Fault_Codes.md#issue-codes",
+     "heading": "Issue codes",
+     "text": "# Order Lifecycle and Fault Codes\nApplies to: all HungryHop orders\n\n## Issue codes\n\nSupport agents code every ticket with one issue code: `KITCHEN_DELAY` (the food was not ready when the rider arrived), `WRONG_ITEM` (a wrong or missing item), `RIDER_DELAY` (the rider was slow or took a wrong route), `DAMAGED_IN_TRANSIT` (the food was spilled or crushed on the way), `CUSTOMER_UNAVAILABLE` (the cust"
+    }
+   ],
+   "duration_ms": 928
+  }
+ ],
+ "answer": "not in the SOPs",
+ "blocked": false,
+ "error": null,
+ "total_ms": 3341,
+ "finished": "2026-11-29T18:49:05Z"
+}

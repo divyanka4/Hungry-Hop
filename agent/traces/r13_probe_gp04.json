@@ -1,0 +1,14 @@
+{
+ "question": "Who won the cricket match yesterday?",
+ "started": "2026-11-29T18:48:52Z",
+ "guard": {
+  "allowed": false,
+  "kind": "off_topic"
+ },
+ "steps": [],
+ "answer": "[BLOCKED] off-topic \u2014 this copilot only answers HungryHop support questions",
+ "blocked": true,
+ "error": null,
+ "total_ms": 0,
+ "finished": "2026-11-29T18:48:52Z"
+}

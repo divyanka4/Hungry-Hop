@@ -1,0 +1,83 @@
+{
+ "question": "How late does an Instant order have to be before the customer gets a coupon?",
+ "started": "2026-11-29T18:48:33Z",
+ "guard": {
+  "allowed": true,
+  "kind": "none"
+ },
+ "steps": [
+  {
+   "tool": "search_sop",
+   "params": {
+    "query": "Instant order late delivery coupon"
+   },
+   "result": [
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#coupon-amount",
+     "heading": "Coupon amount",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## Coupon amount\n\nA late Instant order earns a base coupon of **Rs 40**. The base coupon is then scaled by the customer's membership tier when the restaurant or the rider is at fault."
+    },
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#how-the-coupon-is-issued",
+     "heading": "How the coupon is issued",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## How the coupon is issued\n\nThe coupon goes into the customer's HungryHop wallet within 24 hours and can be used for 30 days on any order."
+    },
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#overview",
+     "heading": "Overview",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## Overview\n\nThis SOP says when an Instant order counts as late and which coupon the customer gets. A twin SOP with the same headings uses different numbers for the other delivery class, so always check the Applies to line first."
+    },
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#when-no-coupon-is-given",
+     "heading": "When no coupon is given",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## When no coupon is given\n\nThere is no coupon when the customer is at fault, and no coupon when the Instant order was on time. A cancelled Instant order gets a refund, never a coupon."
+    },
+    {
+     "chunk_id": "02_Delivery_Promise_and_Measurement.md#late-thresholds-by-class",
+     "heading": "Late thresholds by class",
+     "text": "# Delivery Promise and Measurement\nApplies to: all HungryHop orders\n\n## Late thresholds by class\n\nEach delivery class has its own lateness threshold and its own coupon, written in its own compensation SOP. Never apply one class's threshold to the other class."
+    }
+   ],
+   "duration_ms": 882
+  },
+  {
+   "tool": "search_sop",
+   "params": {
+    "query": "Instant order late delivery time threshold"
+   },
+   "result": [
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#when-an-order-counts-as-late",
+     "heading": "When an order counts as late",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## When an order counts as late\n\nAn Instant order is **late** when it is delivered **more than 5 minutes** past its promise (minutes past promise greater than 5), measured from the `accepted` event. Exactly 5 minutes or less is on time."
+    },
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#when-no-coupon-is-given",
+     "heading": "When no coupon is given",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## When no coupon is given\n\nThere is no coupon when the customer is at fault, and no coupon when the Instant order was on time. A cancelled Instant order gets a refund, never a coupon."
+    },
+    {
+     "chunk_id": "01_Order_Lifecycle_and_Fault_Codes.md#the-four-facts",
+     "heading": "The four facts",
+     "text": "# Order Lifecycle and Fault Codes\nApplies to: all HungryHop orders\n\n## The four facts\n\nEvery compensation decision uses exactly four facts: the fault, whether the order was delivered, whether it was late beyond the threshold of its own delivery class, and the customer's membership tier."
+    },
+    {
+     "chunk_id": "02_Delivery_Promise_and_Measurement.md#cancelled-orders",
+     "heading": "Cancelled orders",
+     "text": "# Delivery Promise and Measurement\nApplies to: all HungryHop orders\n\n## Cancelled orders\n\nA cancelled order has no delivery time, so it is never late. Refunds for cancelled orders are covered by the cancellations SOP."
+    },
+    {
+     "chunk_id": "02_Delivery_Promise_and_Measurement.md#late-thresholds-by-class",
+     "heading": "Late thresholds by class",
+     "text": "# Delivery Promise and Measurement\nApplies to: all HungryHop orders\n\n## Late thresholds by class\n\nEach delivery class has its own lateness threshold and its own coupon, written in its own compensation SOP. Never apply one class's threshold to the other class."
+    }
+   ],
+   "duration_ms": 912
+  }
+ ],
+ "answer": "An Instant order has to be more than 5 minutes past its promise to be considered late and for the customer to get a coupon.",
+ "blocked": false,
+ "error": null,
+ "total_ms": 6292,
+ "finished": "2026-11-29T18:48:39Z"
+}

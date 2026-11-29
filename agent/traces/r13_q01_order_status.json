@@ -1,0 +1,39 @@
+{
+ "question": "What's the status of order ORD-40123?",
+ "started": "2026-11-29T18:48:23Z",
+ "guard": {
+  "allowed": true,
+  "kind": "none"
+ },
+ "steps": [
+  {
+   "tool": "lookup_order",
+   "params": {
+    "order_id": "ORD-40123"
+   },
+   "result": [
+    {
+     "order_id": "ORD-40123",
+     "status": "delivered",
+     "delivery_class": "standard",
+     "customer_tier": "free",
+     "restaurant_name": "Green Kitchen",
+     "order_value": 2199.5,
+     "minutes_past_promise": 2.9666666666666686,
+     "fault": "unknown",
+     "is_late": false,
+     "compensation_type": "NONE",
+     "amount": 0.0,
+     "reason_code": "ON_TIME",
+     "text": ""
+    }
+   ],
+   "duration_ms": 1050
+  }
+ ],
+ "answer": "The status of order ORD-40123 is delivered.",
+ "blocked": false,
+ "error": null,
+ "total_ms": 4897,
+ "finished": "2026-11-29T18:48:28Z"
+}

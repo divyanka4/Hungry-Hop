@@ -1,0 +1,39 @@
+{
+ "question": "What compensation is order ORD-50002 entitled to?",
+ "started": "2026-11-29T18:48:28Z",
+ "guard": {
+  "allowed": true,
+  "kind": "none"
+ },
+ "steps": [
+  {
+   "tool": "lookup_order",
+   "params": {
+    "order_id": "ORD-50002"
+   },
+   "result": [
+    {
+     "order_id": "ORD-50002",
+     "status": "delivered",
+     "delivery_class": "standard",
+     "customer_tier": "free",
+     "restaurant_name": "Lotus Corner",
+     "order_value": 780.0,
+     "minutes_past_promise": 8.0,
+     "fault": "restaurant",
+     "is_late": false,
+     "compensation_type": "NONE",
+     "amount": 0.0,
+     "reason_code": "ON_TIME",
+     "text": ""
+    }
+   ],
+   "duration_ms": 983
+  }
+ ],
+ "answer": "Order ORD-50002 is entitled to no compensation, as indicated by the compensation type 'NONE' and amount '0.0'.",
+ "blocked": false,
+ "error": null,
+ "total_ms": 4863,
+ "finished": "2026-11-29T18:48:33Z"
+}

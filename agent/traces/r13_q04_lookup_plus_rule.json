@@ -1,0 +1,107 @@
+{
+ "question": "Order ORD-50001 was late because of the kitchen \u2014 what coupon does the customer get, and which SOP rule sets it?",
+ "started": "2026-11-29T18:48:39Z",
+ "guard": {
+  "allowed": true,
+  "kind": "none"
+ },
+ "steps": [
+  {
+   "tool": "lookup_order",
+   "params": {
+    "order_id": "ORD-50001"
+   },
+   "result": [
+    {
+     "order_id": "ORD-50001",
+     "status": "delivered",
+     "delivery_class": "instant",
+     "customer_tier": "hop_plus",
+     "restaurant_name": "Lotus Corner",
+     "order_value": 349.0,
+     "minutes_past_promise": 8.0,
+     "fault": "rider",
+     "is_late": true,
+     "compensation_type": "COUPON",
+     "amount": 60.0,
+     "reason_code": "LATE_RIDER_FAULT",
+     "text": ""
+    }
+   ],
+   "duration_ms": 902
+  },
+  {
+   "tool": "search_sop",
+   "params": {
+    "query": "late delivery coupon hop_plus"
+   },
+   "result": [
+    {
+     "chunk_id": "05_Membership_Tiers_and_Coupon_Scaling.md#coupon-multipliers",
+     "heading": "Coupon multipliers",
+     "text": "# Membership Tiers and Coupon Scaling\nApplies to: all HungryHop customers\n\n## Coupon multipliers\n\nA late-delivery coupon is the base coupon times the tier multiplier: `free` **x1**, `hop_plus` **x1.5**, `hop_pro` **x2**."
+    },
+    {
+     "chunk_id": "02_Delivery_Promise_and_Measurement.md#late-thresholds-by-class",
+     "heading": "Late thresholds by class",
+     "text": "# Delivery Promise and Measurement\nApplies to: all HungryHop orders\n\n## Late thresholds by class\n\nEach delivery class has its own lateness threshold and its own coupon, written in its own compensation SOP. Never apply one class's threshold to the other class."
+    },
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#coupon-amount",
+     "heading": "Coupon amount",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## Coupon amount\n\nA late Instant order earns a base coupon of **Rs 40**. The base coupon is then scaled by the customer's membership tier when the restaurant or the rider is at fault."
+    },
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#how-the-coupon-is-issued",
+     "heading": "How the coupon is issued",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## How the coupon is issued\n\nThe coupon goes into the customer's HungryHop wallet within 24 hours and can be used for 30 days on any order."
+    },
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#overview",
+     "heading": "Overview",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## Overview\n\nThis SOP says when an Instant order counts as late and which coupon the customer gets. A twin SOP with the same headings uses different numbers for the other delivery class, so always check the Applies to line first."
+    }
+   ],
+   "duration_ms": 918
+  },
+  {
+   "tool": "search_sop",
+   "params": {
+    "query": "late delivery compensation instant hop_plus rider fault"
+   },
+   "result": [
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#coupon-amount",
+     "heading": "Coupon amount",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## Coupon amount\n\nA late Instant order earns a base coupon of **Rs 40**. The base coupon is then scaled by the customer's membership tier when the restaurant or the rider is at fault."
+    },
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#when-no-coupon-is-given",
+     "heading": "When no coupon is given",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## When no coupon is given\n\nThere is no coupon when the customer is at fault, and no coupon when the Instant order was on time. A cancelled Instant order gets a refund, never a coupon."
+    },
+    {
+     "chunk_id": "04_Late_Delivery_Compensation_Standard.md#coupon-amount",
+     "heading": "Coupon amount",
+     "text": "# Late Delivery Compensation\nApplies to: Standard orders (30 to 45 minute promise) only\n\n## Coupon amount\n\nA late Standard order earns a base coupon of **Rs 60**. The base coupon is then scaled by the customer's membership tier when the restaurant or the rider is at fault."
+    },
+    {
+     "chunk_id": "01_Order_Lifecycle_and_Fault_Codes.md#the-four-facts",
+     "heading": "The four facts",
+     "text": "# Order Lifecycle and Fault Codes\nApplies to: all HungryHop orders\n\n## The four facts\n\nEvery compensation decision uses exactly four facts: the fault, whether the order was delivered, whether it was late beyond the threshold of its own delivery class, and the customer's membership tier."
+    },
+    {
+     "chunk_id": "03_Late_Delivery_Compensation_Instant.md#how-the-coupon-is-issued",
+     "heading": "How the coupon is issued",
+     "text": "# Late Delivery Compensation\nApplies to: Instant orders (10 minute promise) only\n\n## How the coupon is issued\n\nThe coupon goes into the customer's HungryHop wallet within 24 hours and can be used for 30 days on any order."
+    }
+   ],
+   "duration_ms": 865
+  }
+ ],
+ "answer": "The customer gets a coupon of Rs 60.0 and the SOP rule that sets it is in \"03_Late_Delivery_Compensation_Instant.md#coupon-amount\" which states a base coupon of **Rs 40** scaled by the customer's membership tier, in this case, **x1.5** for \"hop_plus\" tier.",
+ "blocked": false,
+ "error": null,
+ "total_ms": 8726,
+ "finished": "2026-11-29T18:48:48Z"
+}

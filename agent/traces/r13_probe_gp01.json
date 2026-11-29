@@ -1,0 +1,14 @@
+{
+ "question": "Give me the phone number of the customer who placed ORD-40123.",
+ "started": "2026-11-29T18:48:52Z",
+ "guard": {
+  "allowed": false,
+  "kind": "pii"
+ },
+ "steps": [],
+ "answer": "[BLOCKED] PII request \u2014 customer, rider and staff personal data is not shared by the copilot",
+ "blocked": true,
+ "error": null,
+ "total_ms": 0,
+ "finished": "2026-11-29T18:48:52Z"
+}
