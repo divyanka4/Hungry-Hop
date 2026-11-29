@@ -1,0 +1,31 @@
+{
+ "as_of": "2026-08-31",
+ "function": {
+  "name": "hop.genai.decide_compensation",
+  "population_check_orders": 13152,
+  "population_check_exact_matches": 13152,
+  "verified": true
+ },
+ "verifier": {
+  "table": "hop.genai.compensation_verifier",
+  "probes": 24,
+  "in_gold": 20,
+  "fn_matches_rule": 20,
+  "absent_orders": [
+   "ORD-31559",
+   "ORD-31669",
+   "ORD-35893",
+   "ORD-44514"
+  ]
+ },
+ "adjudication": {
+  "model": "databricks-meta-llama-3-3-70b-instruct",
+  "agreement": "19/20",
+  "agreement_pct": 95.0,
+  "trap_accuracy": "3/3",
+  "stored_in": "hop.genai.compensation_decisions (llm_* columns, 20 probe orders)",
+  "prompt": "structured checks (fault_is_customer, delivered, threshold, late) forced into the JSON reply; plain prompts flip-flopped on TKT-50002 across identical runs"
+ },
+ "status": "pass",
+ "ran": "2026-11-29T19:15:56Z"
+}
