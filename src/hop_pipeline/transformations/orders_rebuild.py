@@ -1,9 +1,13 @@
 # R2 - rebuild orders: one row per order_id, earliest event_ts per event type.
-# Clean orders land in hop.silver.orders; broken orders land in hop.silver.orders_quarantine
+# Clean orders land in the pipeline's silver schema; broken orders land in orders_quarantine
 # with failed_rules listing every quarantine rule the order breaks (Q-A, Q-B, Q-C, Q-D).
+# R15: environment promotion - the catalog comes from the pipeline's env_catalog
+# configuration (default hop, so the original pipeline is unchanged).
 from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 from pyspark.sql import Window
+
+CAT = spark.conf.get("env_catalog", "hop")
 
 _EVENT_TYPES = ["placed", "accepted", "picked_up", "delivered", "cancelled"]
 
@@ -54,10 +58,10 @@ def _rebuild():
 
     base = (
         base
-        .join(_reference_with_flag("hop.raw.customers", "customer_id"), "customer_id", "left")
-        .join(_reference_with_flag("hop.raw.restaurants_cdc", "restaurant_id"), "restaurant_id", "left")
-        .join(_reference_with_flag("hop.raw.zones", "zone_id"), "zone_id", "left")
-        .join(_reference_with_flag("hop.raw.riders", "rider_id"), "rider_id", "left")
+        .join(_reference_with_flag(f"{CAT}.raw.customers", "customer_id"), "customer_id", "left")
+        .join(_reference_with_flag(f"{CAT}.raw.restaurants_cdc", "restaurant_id"), "restaurant_id", "left")
+        .join(_reference_with_flag(f"{CAT}.raw.zones", "zone_id"), "zone_id", "left")
+        .join(_reference_with_flag(f"{CAT}.raw.riders", "rider_id"), "rider_id", "left")
     )
 
     qa = (

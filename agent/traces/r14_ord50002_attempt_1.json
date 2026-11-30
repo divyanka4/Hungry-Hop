@@ -1,0 +1,55 @@
+{
+ "question": "The rider waited at the restaurant because the food was not ready \u2014 what compensation is order ORD-50002 entitled to?",
+ "started": "2026-11-29T19:22:35Z",
+ "guard": {
+  "allowed": true,
+  "kind": "none"
+ },
+ "attempt": 1,
+ "attempts_used": 1,
+ "blocked": false,
+ "specialists": [
+  {
+   "agent": "order_analyst",
+   "facts": {
+    "order_id": "ORD-50002",
+    "status": "delivered",
+    "delivery_class": "standard",
+    "customer_tier": "free",
+    "restaurant_name": "Lotus Corner",
+    "order_value": 780.0,
+    "minutes_past_promise": 8.0,
+    "fault": "restaurant"
+   }
+  },
+  {
+   "agent": "policy_analyst",
+   "rules": null,
+   "cited_chunk_ids": []
+  }
+ ],
+ "supervisor_verdict": {
+  "fault_is_customer": false,
+  "order_delivered": true,
+  "threshold_min": 20,
+  "minutes_past_promise": 8.0,
+  "is_late": true,
+  "base": 60,
+  "tier_multiplier": 1,
+  "computed_amount": 60,
+  "compensation_type": "COUPON",
+  "reason_code": "LATE_RESTAURANT_FAULT",
+  "cited_chunk_ids": [],
+  "answer": "COUPON"
+ },
+ "verifier_problems": [
+  "is_late contradicts your own checks (8.0 minutes vs threshold 20.0, delivered=True)",
+  "an on-time delivered order gives NONE with amount 0",
+  "reason_code must be ON_TIME",
+  "the answer must quote the amount (60)"
+ ],
+ "outcome": "retry",
+ "final": null,
+ "total_ms": 21597,
+ "finished": "2026-11-29T19:22:57Z"
+}

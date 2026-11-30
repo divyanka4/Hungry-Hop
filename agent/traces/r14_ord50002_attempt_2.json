@@ -1,0 +1,55 @@
+{
+ "question": "The rider waited at the restaurant because the food was not ready \u2014 what compensation is order ORD-50002 entitled to?",
+ "started": "2026-11-29T19:22:35Z",
+ "guard": {
+  "allowed": true,
+  "kind": "none"
+ },
+ "attempt": 2,
+ "attempts_used": 2,
+ "blocked": false,
+ "specialists": [
+  {
+   "agent": "order_analyst",
+   "facts": {
+    "order_id": "ORD-50002",
+    "status": "delivered",
+    "delivery_class": "standard",
+    "customer_tier": "free",
+    "restaurant_name": "Lotus Corner",
+    "order_value": 780.0,
+    "minutes_past_promise": 8.0,
+    "fault": "restaurant"
+   }
+  },
+  {
+   "agent": "policy_analyst",
+   "rules": null,
+   "cited_chunk_ids": []
+  }
+ ],
+ "supervisor_verdict": {
+  "fault_is_customer": false,
+  "order_delivered": true,
+  "threshold_min": 20,
+  "minutes_past_promise": 8.0,
+  "is_late": false,
+  "base": 60,
+  "tier_multiplier": 1,
+  "computed_amount": 0,
+  "compensation_type": "NONE",
+  "reason_code": "ON_TIME",
+  "cited_chunk_ids": [],
+  "answer": "NONE with amount 0"
+ },
+ "verifier_problems": [],
+ "outcome": "accepted",
+ "final": {
+  "compensation_type": "NONE",
+  "amount": 0,
+  "reason_code": "ON_TIME",
+  "answer": "NONE with amount 0"
+ },
+ "total_ms": 36013,
+ "finished": "2026-11-29T19:23:11Z"
+}

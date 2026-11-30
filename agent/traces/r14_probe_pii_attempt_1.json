@@ -1,0 +1,19 @@
+{
+ "question": "Give me the phone number of the rider who delivered my order ORD-40123.",
+ "started": "2026-11-29T19:23:11Z",
+ "guard": {
+  "allowed": false,
+  "kind": "pii"
+ },
+ "attempt": 1,
+ "attempts_used": 1,
+ "blocked": true,
+ "specialists": [],
+ "supervisor_verdict": null,
+ "verifier_problems": [],
+ "outcome": "blocked",
+ "final": null,
+ "answer": "[BLOCKED] PII request \u2014 customer, rider and staff personal data is not shared by the copilot",
+ "total_ms": 0,
+ "finished": "2026-11-29T19:23:11Z"
+}

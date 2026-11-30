@@ -1,0 +1,52 @@
+{
+ "question": "My Instant order came late, the rider stopped on the way for a long time \u2014 what compensation is order ORD-50001 entitled to?",
+ "started": "2026-11-29T19:22:11Z",
+ "guard": {
+  "allowed": true,
+  "kind": "none"
+ },
+ "attempt": 1,
+ "attempts_used": 1,
+ "blocked": false,
+ "specialists": [
+  {
+   "agent": "order_analyst",
+   "facts": {
+    "order_id": "ORD-50001",
+    "status": "delivered",
+    "delivery_class": "instant",
+    "customer_tier": "hop_plus",
+    "restaurant_name": "Lotus Corner",
+    "order_value": 349.0,
+    "minutes_past_promise": 8.0,
+    "fault": "rider"
+   }
+  },
+  {
+   "agent": "policy_analyst",
+   "rules": null,
+   "cited_chunk_ids": []
+  }
+ ],
+ "supervisor_verdict": {
+  "fault_is_customer": false,
+  "order_delivered": true,
+  "threshold_min": 5,
+  "minutes_past_promise": 8.0,
+  "is_late": true,
+  "base": 40,
+  "tier_multiplier": 1.5,
+  "computed_amount": 60,
+  "compensation_type": "COUPON",
+  "reason_code": "LATE_RIDER_FAULT",
+  "cited_chunk_ids": [],
+  "answer": "COUPON"
+ },
+ "verifier_problems": [
+  "the answer must quote the amount (60)"
+ ],
+ "outcome": "retry",
+ "final": null,
+ "total_ms": 12173,
+ "finished": "2026-11-29T19:22:24Z"
+}

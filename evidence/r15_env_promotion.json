@@ -1,0 +1,119 @@
+{
+ "as_of": "2026-08-31",
+ "source_parameterization": {
+  "files": [
+   "src/hop_pipeline/transformations/order_events_dedup.py",
+   "orders_rebuild.py",
+   "dim_restaurant_scd2.py",
+   "orders_enriched.py"
+  ],
+  "config_key": "env_catalog",
+  "default": "hop",
+  "auth_pipeline_regression": "hop_pipeline dry run + regular update COMPLETED after parameterization"
+ },
+ "env_snapshots": {
+  "tables": [
+   "raw.customers",
+   "raw.restaurants_cdc",
+   "raw.zones",
+   "raw.riders",
+   "bronze.order_events"
+  ],
+  "customers_mask_reapplied": "hop.gov.mask_contact on email/phone (deep clone is blocked on masked tables)"
+ },
+ "pipelines": {
+  "dev": {
+   "id": "0ab5b805-8de4-4c31-86f5-9f1364117089",
+   "catalog": "hop_dev",
+   "conf": {
+    "env_catalog": "hop_dev"
+   }
+  },
+  "prod": {
+   "id": "fc680887-e821-4ef9-b529-aeaf6fbae1be",
+   "catalog": "hop_prod",
+   "conf": {
+    "env_catalog": "hop_prod"
+   }
+  }
+ },
+ "gates": {
+  "dev_vs_auth": [
+   {
+    "table": "silver.order_events_dedup",
+    "auth_rows": 51485,
+    "env_rows": 51485,
+    "checksum_match": true,
+    "gate": "PASS"
+   },
+   {
+    "table": "silver.orders",
+    "auth_rows": 13152,
+    "env_rows": 13152,
+    "checksum_match": true,
+    "gate": "PASS"
+   },
+   {
+    "table": "silver.orders_quarantine",
+    "auth_rows": 43,
+    "env_rows": 43,
+    "checksum_match": true,
+    "gate": "PASS"
+   },
+   {
+    "table": "silver.dim_restaurant_scd2",
+    "auth_rows": 206,
+    "env_rows": 206,
+    "checksum_match": true,
+    "gate": "PASS"
+   },
+   {
+    "table": "gold.orders_enriched",
+    "auth_rows": 13152,
+    "env_rows": 13152,
+    "checksum_match": true,
+    "gate": "PASS"
+   }
+  ],
+  "prod_vs_auth": [
+   {
+    "table": "silver.order_events_dedup",
+    "auth_rows": 51485,
+    "env_rows": 51485,
+    "checksum_match": true,
+    "gate": "PASS"
+   },
+   {
+    "table": "silver.orders",
+    "auth_rows": 13152,
+    "env_rows": 13152,
+    "checksum_match": true,
+    "gate": "PASS"
+   },
+   {
+    "table": "silver.orders_quarantine",
+    "auth_rows": 43,
+    "env_rows": 43,
+    "checksum_match": true,
+    "gate": "PASS"
+   },
+   {
+    "table": "silver.dim_restaurant_scd2",
+    "auth_rows": 206,
+    "env_rows": 206,
+    "checksum_match": true,
+    "gate": "PASS"
+   },
+   {
+    "table": "gold.orders_enriched",
+    "auth_rows": 13152,
+    "env_rows": 13152,
+    "checksum_match": true,
+    "gate": "PASS"
+   }
+  ]
+ },
+ "first_update_caveat": "On a pipeline's first update the orders MV plans against the not-yet-materialized dedup MV and quarantines every order (Q-B); the second update against the committed upstream produces the correct 13,152/43 split. Both env pipelines ran two updates.",
+ "status": "pass",
+ "ran": "2026-11-29T19:57:54Z"
+}

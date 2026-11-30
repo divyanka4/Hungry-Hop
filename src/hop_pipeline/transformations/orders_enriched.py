@@ -2,11 +2,15 @@
 # Each order is joined to the restaurant version in force at placed_ts (SCD2 temporal join).
 # NEVER add is_late, late, late_threshold_minutes, eligible, is_eligible, fault,
 # compensation, compensation_type, coupon_amount, refund_amount, amount or reason_code here.
+# R15: environment promotion - the catalog comes from the pipeline's env_catalog
+# configuration (default hop, so the original pipeline is unchanged).
 from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
+CAT = spark.conf.get("env_catalog", "hop")
 
-@dp.materialized_view(name="hop.gold.orders_enriched", comment="Policy-free gold orders enriched with customer, zone and restaurant facts")
+
+@dp.materialized_view(name=f"{CAT}.gold.orders_enriched", comment="Policy-free gold orders enriched with customer, zone and restaurant facts")
 # Reference pipeline datasets by their in-pipeline names so the dependency graph
 # links this MV to `orders` and `dim_restaurant_scd2` (fully-qualified reads are
 # treated as external tables and can refresh against stale snapshots).
@@ -14,14 +18,14 @@ def orders_enriched():
     orders = spark.read.table("orders")
 
     customers = (
-        spark.read.table("hop.raw.customers")
+        spark.read.table(f"{CAT}.raw.customers")
         .select(
             "customer_id",
             F.col("city").alias("customer_city"),
             F.col("tier").alias("customer_tier"),
         )
     )
-    zones = spark.read.table("hop.raw.zones").select(
+    zones = spark.read.table(f"{CAT}.raw.zones").select(
         F.col("zone_id").alias("_zone_key"), F.col("zone_type").alias("zone_type"),
     )
     restaurants = spark.read.table("dim_restaurant_scd2").select(

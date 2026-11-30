@@ -1,0 +1,52 @@
+{
+ "question": "The rider took a very long route and my order arrived late \u2014 what compensation is order ORD-50003 entitled to?",
+ "started": "2026-11-29T19:21:43Z",
+ "guard": {
+  "allowed": true,
+  "kind": "none"
+ },
+ "attempt": 1,
+ "attempts_used": 1,
+ "blocked": false,
+ "specialists": [
+  {
+   "agent": "order_analyst",
+   "facts": {
+    "order_id": "ORD-50003",
+    "status": "delivered",
+    "delivery_class": "standard",
+    "customer_tier": "hop_pro",
+    "restaurant_name": "Lotus Corner",
+    "order_value": 1240.0,
+    "minutes_past_promise": 22.0,
+    "fault": "rider"
+   }
+  },
+  {
+   "agent": "policy_analyst",
+   "rules": null,
+   "cited_chunk_ids": []
+  }
+ ],
+ "supervisor_verdict": {
+  "fault_is_customer": false,
+  "order_delivered": true,
+  "threshold_min": 20,
+  "minutes_past_promise": 22.0,
+  "is_late": true,
+  "base": 60,
+  "tier_multiplier": 2,
+  "computed_amount": 120,
+  "compensation_type": "COUPON",
+  "reason_code": "LATE_RIDER_FAULT",
+  "cited_chunk_ids": [],
+  "answer": "COUPON"
+ },
+ "verifier_problems": [
+  "the answer must quote the amount (120)"
+ ],
+ "outcome": "retry",
+ "final": null,
+ "total_ms": 15852,
+ "finished": "2026-11-29T19:21:58Z"
+}
