@@ -1,0 +1,37 @@
+# This is a Declarative Automation Bundle definition for HopDabs.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: HopDabs
+  uuid: b7b23c0e-5544-4b94-b714-30c4e963be99
+
+include:
+  - resources/*.yml
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+
+targets:
+  dev:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-3b84353a-a1b3.cloud.databricks.com
+    variables:
+      catalog: hop_dev
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-3b84353a-a1b3.cloud.databricks.com
+      # We explicitly deploy to /Workspace/Users/divi44246@gmail.com to make sure we only have a single copy.
+      root_path: /Workspace/Users/divi44246@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: hop_prod
+    permissions:
+      - user_name: divi44246@gmail.com
+        level: CAN_MANAGE

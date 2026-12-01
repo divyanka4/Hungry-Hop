@@ -17,15 +17,11 @@ A Streamlit chat app deployed from the repo's `app/` folder (the previously empt
 * Deployment 01f1ec320cbc100ba813fb9d42b138a0 SUCCEEDED; app_status RUNNING; Streamlit serving.
 * App runs under its own service principal `app-1wmd16 hungryhop-copilot` (client b8e94776-c3d2-41c2-bd6c-e6f5691429f6).
 
-## Open item — app service-principal grants
+## App service-principal grants — APPLIED (2026-11-30, user-approved)
 
-The app's service principal needs read/execute access for its tools to work. The following grants were prepared but **not yet applied** (needs user confirmation):
+Granted to the app SP (client `b8e94776-c3d2-41c2-bd6c-e6f5691429f6`): USE CATALOG on `hop`; USE SCHEMA on `hop.genai`/`hop.gold`; SELECT on `hop.gold.orders_enriched`, `hop.genai.compensation_decisions`, `hop.genai.sop_chunks`; EXECUTE on `hop.genai.lookup_order` + `hop.genai.search_sop`; CAN_USE on warehouse `dcce4de94be7e086` (via `/api/2.0/permissions/warehouses` — SQL `GRANT ... ON WAREHOUSE` is not supported). Verified with SHOW GRANTS. The `system.ai` model grants were skipped: the user lacks MANAGE on `system`, and the model check already passes without them (foundation-model access via ai_query is open). Before the grants, the live app showed exactly the expected failure mode: guard OK, model OK, both UC tools INSUFFICIENT_PERMISSIONS, and the agent answering "not in the SOPs" instead of guessing.
 
-* USE CATALOG on `hop`; USE SCHEMA + SELECT on the tables the tools read (`hop.gold.orders_enriched`, `hop.genai.compensation_decisions`, `hop.genai.sop_chunks`); EXECUTE on functions `hop.genai.lookup_order`, `hop.genai.search_sop`.
-* CAN USE on warehouse `dcce4de94be7e086`.
-* USE CATALOG `system` + USE SCHEMA `system.ai` + EXECUTE on model `system.ai.databricks-meta-llama-3-3-70b-instruct` (for ai_query).
-
-Until then the sidebar system check will show the exact permission errors. Note: SQL GRANT parsing rejects the SP display name (it contains a space) — use the SP client UUID `b8e94776-c3d2-41c2-bd6c-e6f5691429f6` as the grantee.
+Notes: SQL GRANT rejects the SP display name (contains a space) — grant by client UUID.
 
 ## Scope note
 

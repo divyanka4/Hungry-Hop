@@ -1,0 +1,14 @@
+resources:
+  pipelines:
+    pipeline_hop_pipeline:
+      name: hop_pipeline
+      libraries:
+        - glob:
+            include: /Workspace/Users/divi44246@gmail.com/Hungry-Hop/HopDabs/src/hop_pipeline/transformations/**
+      schema: silver
+      continuous: false
+      photon: true
+      channel: CURRENT
+      catalog: hop
+      serverless: true
+      root_path: /Users/divi44246@gmail.com/hop_pipeline_c4d551d4
